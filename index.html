@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math Warrior Farm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div id="header-money">Money: $0</div>
+    <div id="header-debt">Debt: $0</div>
+    <div id="header-table">Table: –</div>
+  </header>
+
+  <!-- OPERATION SELECT -->
+  <section id="screen-operation-select" class="screen active">
+    <h1>Math Warrior Farm</h1>
+    <h2 class="op-title">Choose Your Operation</h2>
+
+    <div class="op-grid">
+      <button class="op-btn op-add" onclick="selectOperation('add')">➕ Addition</button>
+      <button class="op-btn op-sub" onclick="selectOperation('sub')">➖ Subtraction</button>
+      <button class="op-btn op-mul" onclick="selectOperation('mul')">✖️ Multiplication</button>
+      <button class="op-btn op-div" onclick="selectOperation('div')">➗ Division</button>
+    </div>
+  </section>
+
+  <!-- TABLE SELECT -->
+  <section id="screen-table-select" class="screen">
+    <h2>Select a Table</h2>
+    <div id="table-buttons"></div>
+    <button onclick="goBackToOperationSelect()">Back</button>
+  </section>
+
+  <!-- ROUND START -->
+  <section id="screen-round-start" class="screen">
+    <h2 id="round-start-title"></h2>
+    <p id="round-start-text"></p>
+    <button onclick="startRound()">Start Round</button>
+  </section>
+
+  <!-- PROBLEM SCREEN -->
+  <section id="screen-problem" class="screen">
+    <div id="problem-mode-tag"></div>
+    <div id="problem-table"></div>
+    <div id="problem-text"></div>
+
+    <input id="answer-input" type="number" oninput="onAnswerInputChange()">
+    <button id="submit-answer-btn" onclick="submitAnswer()" disabled>Submit</button>
+
+    <div class="bank-info">
+      <div id="ui-positive-before"></div>
+      <div id="ui-debt"></div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK SCREEN -->
+  <section id="screen-feedback" class="screen">
+    <h2 id="feedback-title"></h2>
+
+    <div class="bubble" id="feedback-points"></div>
+    <div class="bubble bank-bubble" id="feedback-round-total"></div>
+    <div id="feedback-debt"></div>
+
+    <button onclick="afterFeedback()">Continue</button>
+  </section>
+
+  <!-- BABY POPUP -->
+  <section id="screen-baby-popup" class="screen">
+    <img id="baby-popup-img" class="popup-img">
+    <h2 id="baby-popup-name"></h2>
+    <div id="baby-popup-type"></div>
+    <p id="baby-popup-message"></p>
+    <button onclick="goToPastureFromBaby()">See Pasture</button>
+  </section>
+
+  <!-- PASTURE -->
+  <section id="screen-pasture" class="screen">
+    <h2>Your Pasture</h2>
+    <div id="pasture-area" class="pasture"></div>
+    <button onclick="nextProblem()">Next</button>
+  </section>
+
+  <!-- FOX POPUP -->
+  <section id="screen-fox-popup" class="screen">
+    <img id="fox-popup-img" class="popup-img">
+    <p id="fox-popup-text"></p>
+    <button onclick="closeFoxPopup()">Continue</button>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="screen-summary" class="screen">
+    <h2>Round Summary</h2>
+    <div id="summary-round-money"></div>
+    <div id="summary-debt-change"></div>
+
+    <h3>Missed Problems</h3>
+    <ul id="summary-missed-list"></ul>
+
+    <button onclick="showRoundPasture()">See Pasture</button>
+    <button onclick="goToPurchaseScreen()">Go to Store</button>
+    <button onclick="afterFarmGoToRoundStart()">Next Round</button>
+  </section>
+
+  <!-- ROUND PASTURE -->
+  <section id="screen-round-pasture" class="screen">
+    <h2>Animals You Found</h2>
+    <div id="round-pasture-area" class="pasture"></div>
+    <button onclick="goToPurchaseScreen()">Go to Store</button>
+  </section>
+
+  <!-- PURCHASE -->
+  <section id="screen-purchase" class="screen">
+    <h2>Farm Store</h2>
+    <div>Money: <span id="purchase-money"></span></div>
+    <div>Debt: <span id="purchase-debt"></span></div>
+
+    <div id="purchase-list"></div>
+
+    <button onclick="afterFarmGoToRoundStart()">Back</button>
+  </section>
+
+  <!-- INSUFFICIENT FUNDS -->
+  <section id="screen-insufficient-funds" class="screen">
+    <h2>Not Enough Money</h2>
+    <button onclick="closeInsufficientFunds()">Back</button>
+  </section>
+
+  <!-- FARM -->
+  <section id="screen-farm" class="screen">
+    <h2>Your Farm</h2>
+    <div id="farm-animal-grid"></div>
+    <button onclick="afterFarmGoToRoundStart()">Next Round</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
